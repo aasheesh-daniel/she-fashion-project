@@ -1,0 +1,8 @@
+name = "she-fashion-project"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shefashion-db"
+database_id = "62d2577a-d0f8-4ee5-8be1-8fd5fe6580e3"

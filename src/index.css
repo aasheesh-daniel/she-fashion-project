@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf5ee;
+    color: #171112;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  body {
+    overflow-x: hidden;
+    background-color: #faf5ee;
+  }
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.temple-arch { border-radius: 999px 999px 22px 22px; }
+
+.rail-rod {
+  background: linear-gradient(180deg, #f3e4c3 0%, #c9973e 45%, #835d1b 100%);
+  box-shadow: 0 4px 12px rgba(90, 7, 18, 0.25);
+}
+
+.bg-silk-buta {
+  background-color: #faf5ee;
+  background-image:
+    radial-gradient(rgba(139, 13, 29, 0.048) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(201, 151, 62, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+.bg-crimson-brocade {
+  background-color: #5a0712;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(169, 16, 36, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(201, 151, 62, 0.22) 0%, transparent 48%),
+    radial-gradient(rgba(230, 194, 122, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.hd-crisp {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+
+/* =====================================================================
+   HOME PAGE TOP ANIMATION STRIP  (the scroll story at the top 30% of the screen)
+   ===================================================================== */
+
+/* height of the strip = 30% of the screen, never smaller than 190px or bigger than 360px.
+   "svh" = the screen height with the phone toolbars showing, so the strip never jumps while scrolling on a phone.
+   The first line is a fallback for very old browsers that do not know "svh". */
+.hero-strip-h {
+  /* space at the top that belongs to the navbar (so the navbar never covers the picture) */
+  --nav-zone: 68px;
+  --hero-h: clamp(230px, 30vh, 380px);
+  --hero-h: clamp(230px, 30svh, 380px);
+  /* the sharp picture is always a full 16:9 frame that fits the rest of the strip */
+  --frame-h: calc(var(--hero-h) - var(--nav-zone) - 12px);
+  --frame-w: calc(var(--frame-h) * 1.7778);
+  /* on laptops the text sits in the free space left and right of the picture */
+  --side-w: calc(50vw - var(--frame-w) / 2 - 4.5rem);
+  height: var(--hero-h);
+}
+@media (min-width: 640px) {
+  .hero-strip-h { --nav-zone: 76px; }
+}
+.hero-frame-wrap {
+  position: absolute; left: 0; right: 0; top: var(--nav-zone);
+  display: flex; justify-content: center; padding: 0 0.75rem;
+}
+.hero-frame {
+  height: var(--frame-h); aspect-ratio: 16 / 9; max-width: 100%;
+  overflow: hidden; border-radius: 0.75rem;
+  border: 1px solid rgba(230, 194, 122, 0.7);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* big heading inside the strip - it grows with the screen but is also limited by the strip height */
+.hero-title {
+  font-size: clamp(1.7rem, 0.9rem + 1.8vw, 2.55rem);
+  font-size: clamp(1.7rem, min(0.9rem + 1.8vw, 5svh), 2.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+}
+
+/* the small line of text under the heading */
+.hero-sub {
+  font-size: clamp(0.74rem, 0.62rem + 0.35vw, 0.95rem);
+  font-size: clamp(0.74rem, min(0.62rem + 0.35vw, 2.5svh), 0.95rem);
+  line-height: 1.45;
+}
+
+/* tiny uppercase label above the heading */
+.hero-eyebrow {
+  font-size: clamp(0.58rem, 0.52rem + 0.2vw, 0.7rem);
+  letter-spacing: 0.24em;
+}
+
+/* on screens that are not very tall (small laptops, landscape phones) the strip is short,
+   so we hide the tiny label above the heading, and on very short screens the small paragraph too */
+@media (max-height: 940px) {
+  .hero-eyebrow { display: none !important; }
+}
+@media (max-height: 820px) {
+  .hero-sub { display: none !important; }
+}
+
+/* safety net: nothing is ever allowed to make the page scroll sideways (slide-in animations start a little off-screen) */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
